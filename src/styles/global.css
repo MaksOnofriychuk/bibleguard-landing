@@ -403,6 +403,7 @@ p {
 .nav a {
   padding: 8px 14px;
   border-radius: 999px;
+  white-space: nowrap;
   text-decoration: none;
   font-size: 15px;
   font-weight: 500;
@@ -554,7 +555,9 @@ p {
   display: none;
 }
 
-@media (max-width: 960px) {
+/* The header folds into the menu below 1180 px, not at the layout's 960 px: the longest nav labels
+   (ru, uk, de) need about 1140 px in one row. */
+@media (max-width: 1180px) {
   .nav,
   .header .btn-get {
     display: none;
@@ -1661,6 +1664,14 @@ main {
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+/* Without JavaScript the theme controls and the menu button could not work, so they are not shown;
+   the page then follows the light theme and the footer still links every section. */
+html:not(.js) .theme-btn,
+html:not(.js) .menu-btn,
+html:not(.js) .seg {
+  display: none;
 }
 
 /* ---------- Page and theme transitions ---------- */
