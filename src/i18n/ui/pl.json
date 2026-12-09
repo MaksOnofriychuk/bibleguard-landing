@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "title": "BibleGuard — Czytaj Biblię, zanim zaczniesz przewijać",
+    "description": "BibleGuard wstrzymuje rozpraszające aplikacje, dopóki nie przeczytasz kilku wersetów. Wybierz pory, najpierw czytaj Pismo, potem kanał. Na iPhone’a i Androida."
+  },
+  "seo": {
+    "home": {
+      "title": "BibleGuard — Czytaj Biblię, zanim zaczniesz przewijać",
+      "description": "BibleGuard wstrzymuje Instagram, TikTok i inne aplikacje, dopóki nie przeczytasz kilku wersetów. Najpierw Pismo, potem przewijanie. Na iPhone’a i Androida."
+    },
+    "privacy": {
+      "title": "Zasady prywatności — BibleGuard",
+      "description": "Co aplikacja BibleGuard przechowuje o tobie, co zostaje na telefonie, kto otrzymuje dane, jak długo i jak skorzystać z przysługujących ci praw do prywatności."
+    },
+    "terms": {
+      "title": "Regulamin — BibleGuard",
+      "description": "Zasady korzystania z BibleGuard i BibleGuard Premium: subskrypcje, darmowe okresy próbne, odnowienie, anulowanie i zwroty przez App Store i Google Play."
+    },
+    "support": {
+      "title": "Pomoc — BibleGuard",
+      "description": "Pomoc w BibleGuard: kontakt z nami, ID pomocy oraz odpowiedzi o blokowaniu aplikacji, odblokowaniu, serii, przekładach, Premium i logowaniu."
+    },
+    "delete-account": {
+      "title": "Usuń swoje konto — BibleGuard",
+      "description": "Jak usunąć konto BibleGuard i swoje dane w aplikacji lub e-mailem: co dokładnie jest usuwane, co zostaje na jakiś czas i jak długo to potrwa."
+    },
+    "404": {
+      "title": "Nie znaleziono strony — BibleGuard",
+      "description": "Tej strony tu nie ma. Link może być stary albo strona została przeniesiona. Wróć na stronę główną BibleGuard i czytaj Biblię, zanim zaczniesz przewijać."
+    }
+  },
+  "nav": {
+    "how": "Jak to działa",
+    "features": "Funkcje",
+    "translations": "Przekłady",
+    "faq": "FAQ",
+    "support": "Pomoc",
+    "download": "Pobierz aplikację",
+    "menu": "Menu",
+    "close": "Zamknij",
+    "skip": "Przejdź do treści",
+    "home": "Strona główna BibleGuard"
+  },
+  "theme": {
+    "label": "Motyw",
+    "toggle": "Zmień motyw",
+    "system": "Systemowy",
+    "light": "Jasny",
+    "dark": "Ciemny"
+  },
+  "lang": {
+    "label": "Język"
+  },
+  "store": {
+    "appStoreSmall": "Pobierz z",
+    "appStore": "App Store",
+    "playSmall": "Pobierz z",
+    "play": "Google Play"
+  },
+  "hero": {
+    "eyebrow": "Na iPhone’a i Androida",
+    "title": "Czytaj Biblię, zanim zaczniesz przewijać.",
+    "titleAccent": "zanim zaczniesz przewijać",
+    "body": "BibleGuard wstrzymuje rozpraszające aplikacje, dopóki nie przeczytasz kilku wersetów. Wybierz pory, najpierw czytaj Pismo — a potem kanał znów się otworzy.",
+    "secondary": "Zobacz, jak działa",
+    "note": "Na start za darmo · Wypróbuj Premium bez opłat"
+  },
+  "verse": {
+    "label": "Werset, od którego mamy nazwę"
+  },
+  "how": {
+    "eyebrow": "Jak to działa",
+    "title": "Najpierw wersety. Potem kanał.",
+    "body": "Wybierz pory – rano, w południe lub wieczorem. Aplikacje są wstrzymane, dopóki nie przeczytasz.",
+    "steps": [
+      {
+        "title": "Aplikacje czekają o twoich porach",
+        "body": "Wybierz aplikacje, które cię wciągają, i bloki, na których ci zależy. W czasie bloku aplikacje pozostają wstrzymane."
+      },
+      {
+        "title": "Przeczytaj kilka wersetów",
+        "body": "Otwierasz wstrzymaną aplikację, a BibleGuard prosi o lekturę na początek: domyślnie {count} wersetów albo kilka minut czytania. To ty decydujesz, ile."
+      },
+      {
+        "title": "Odblokowane na jakiś czas",
+        "body": "Aplikacje otwierają się na tyle minut, ile ustawisz (domyślnie {minutes}). Gdy czas minie, znów są wstrzymane, aż do końca bloku. Czytaj znowu, kiedy chcesz."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Funkcje",
+    "title": "Wszystko, co pomaga postawić Pismo na pierwszym miejscu.",
+    "items": [
+      {
+        "icon": "book-open",
+        "title": "Cała Biblia w kanale",
+        "body": "Jeden werset na ekran. Przewijaj Pismo, zapisuj wersety, które do ciebie przemawiają, i wysyłaj je znajomym. Kilka wersetów dziennie jest za darmo, a cała Biblia czeka w Premium."
+      },
+      {
+        "icon": "calendar-days",
+        "title": "Kilka bloków dziennie",
+        "body": "Rano, w południe, wieczorem — dodaj, ile chcesz, według własnego planu. Gdy potrzebujesz, zrób przerwę."
+      },
+      {
+        "icon": "flame",
+        "title": "Seria, która trzyma w rytmie",
+        "body": "Czytaj 1 werset dziennie, by utrzymać serię. Opuszczony dzień ją zeruje, a przerwa nie."
+      },
+      {
+        "icon": "smartphone",
+        "title": "Widżet z wersetem dnia",
+        "body": "Co rano nowy werset na ekranie głównym, a na iPhonie także na ekranie blokady. Widżet jest darmowy i działa bez funkcji Czas przed ekranem."
+      },
+      {
+        "icon": "bell",
+        "title": "Delikatne przypomnienia",
+        "body": "Damy znać, gdy aplikacje się odblokują, i delikatnie przypomnimy o czytaniu."
+      },
+      {
+        "icon": "shield-check",
+        "title": "Prywatność w standardzie",
+        "body": "Na iPhonie Apple dba o prywatność twoich danych z funkcji Czas przed ekranem — BibleGuard nigdy nie widzi, których aplikacji używasz. Na Androidzie dane o użyciu zostają na twoim telefonie."
+      }
+    ]
+  },
+  "translations": {
+    "eyebrow": "Przekłady",
+    "title": "Jeden werset. Osiem języków.",
+    "body": "Czytaj w przekładzie, który znasz od dziecka. BibleGuard mówi w ośmiu językach, a każdy ma klasyczny przekład. Pobrane przekłady działają bez internetu.",
+    "caption": "Psalm 119:105 w każdym przekładzie"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Pytania i odpowiedzi.",
+    "more": "Więcej odpowiedzi w Pomocy",
+    "items": [
+      {
+        "q": "Czy BibleGuard działa na iPhonie i Androidzie?",
+        "a": "Tak. Na iPhonie korzysta z funkcji Czas przed ekranem od Apple, by wstrzymać wybrane aplikacje. Na Androidzie korzysta z dostępu do danych o użyciu i pokazuje wersety tuż nad otwartą aplikacją."
+      },
+      {
+        "q": "Czy BibleGuard widzi, z jakich aplikacji korzystam?",
+        "a": "Na iPhonie nie — Apple chroni twój wybór, a BibleGuard nigdy nie widzi, których aplikacji używasz. Na Androidzie aplikacja sprawdza na twoim telefonie, która aplikacja jest otwarta; te dane zostają na telefonie i nigdy do nas nie trafiają."
+      },
+      {
+        "q": "Co obejmuje Premium?",
+        "a": "Premium wstrzymuje aplikacje, dopóki nie przeczytasz ({count} wersetów domyślnie), otwiera całą Biblię w kanale i pozwala ustawić kilka bloków dziennie według twojego planu. Bez niego nadal możesz czytać kilka wersetów dziennie za darmo i korzystać z widżetu z wersetem. Aplikacja pokazuje darmowy okres próbny przed startem, a anulujesz go w każdej chwili w ustawieniach App Store lub Google Play."
+      },
+      {
+        "q": "Jakie są dostępne przekłady Biblii?",
+        "a": "Osiem klasycznych przekładów, po jednym dla każdego języka: World English Bible, Reina-Valera 1909, Biblia Gdańska, Riveduta 1927, Lutherbibel 1912, przekład Kulisza i Puluja, przekład synodalny i Bíblia Livre."
+      },
+      {
+        "q": "Jak usunąć konto?",
+        "a": "W aplikacji: otwórz zakładkę Ty, potem Konto, a następnie Usuń konto. Na naszej stronie o usuwaniu konta znajdziesz kroki i informację, co dzieje się z twoimi danymi."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Najpierw Bóg. Potem przewijanie.",
+    "body": "Pobierz BibleGuard i zacznij swój pierwszy blok już dziś."
+  },
+  "footer": {
+    "tagline": "Strzeż serca przed kanałem",
+    "product": "Produkt",
+    "help": "Pomoc",
+    "legal": "Dokumenty",
+    "contact": "Kontakt",
+    "privacy": "Zasady prywatności",
+    "terms": "Regulamin",
+    "support": "Pomoc",
+    "deleteAccount": "Usuń konto",
+    "publisher": "BibleGuard publikuje Oleksandr Yashchuk, jednoosobowa działalność gospodarcza, Kraków, Polska.",
+    "rights": "Wszelkie prawa zastrzeżone.",
+    "noCookies": "Ta strona nie używa plików cookie ani śledzenia."
+  },
+  "page": {
+    "updated": "Ostatnia aktualizacja",
+    "draft": "Wersja robocza — ten tekst jest sprawdzany i może się zmienić, zanim stanie się ostateczny.",
+    "toc": "Na tej stronie",
+    "back": "Wróć na stronę główną",
+    "contactTitle": "Potrzebujesz jeszcze pomocy?",
+    "contactBody": "Napisz do nas — odpowiadamy w ciągu 2 dni roboczych.",
+    "contactCta": "Napisz do pomocy",
+    "notTranslated": "Ta strona jest pokazywana po angielsku, dopóki tłumaczenie nie będzie gotowe.",
+    "home": "Start",
+    "contactSupportBody": "Na naszej stronie pomocy znajdziesz odpowiedzi na częste pytania i sposoby kontaktu.",
+    "contactSupportCta": "Przejdź do Pomocy",
+    "supportLink": "naszej stronie pomocy",
+    "emailSoon": "Adres e-mail do kontaktu pojawi się wkrótce.",
+    "inAppHelp": "W aplikacji otwórz zakładkę Ty i stuknij nazwę aplikacji z wersją na dole, by udostępnić swoje ID pomocy."
+  },
+  "notFound": {
+    "title": "Tej strony tu nie ma.",
+    "body": "Link może być stary albo strona została przeniesiona.",
+    "cta": "Przejdź na stronę główną"
+  },
+  "phone": {
+    "today": "Dziś",
+    "pausedUntil": "Wstrzymane · do 10:00",
+    "unlockedUntil": "Odblokowane · do 9:56",
+    "verseOfDay": "Werset dnia",
+    "streak": "Seria 7 dni",
+    "best": "Rekord: 12",
+    "days": [
+      "Ś",
+      "C",
+      "P",
+      "S",
+      "N",
+      "P",
+      "W"
+    ],
+    "pausedUntilRead": "Wstrzymane, dopóki nie przeczytasz",
+    "nextBlock": "Następny blok · 12:00",
+    "appsOpen": "Twoje aplikacje są otwarte",
+    "thenPaused": "Potem wstrzymane do 10:00",
+    "readToUnlock": "Czytaj, by odblokować",
+    "blockNow": "Zablokuj teraz",
+    "tabs": [
+      "Dziś",
+      "Czytaj",
+      "Skup się",
+      "Ty"
+    ],
+    "shieldTitle": "Instagram jest wstrzymany",
+    "shieldBody": "Czytaj {count} wersetów, by odblokować",
+    "readNow": "Czytaj teraz",
+    "notNow": "Nie teraz",
+    "beforeScroll": "Przed przewijaniem",
+    "progress": "Przeczytane wersety: {done} z {total}",
+    "nextVerse": "Dalszy werset",
+    "appsPaused": "Wstrzymane",
+    "pushApp": "BibleGuard",
+    "pushNow": "teraz",
+    "pushUnlockedTitle": "Aplikacje są odblokowane",
+    "pushUnlockedBody": "Ciesz się {minutes} minutami. Czytaj znowu, kiedy chcesz.",
+    "pushMorningTitle": "Czytaj przed przewijaniem",
+    "pushMorningBody": "Aplikacje są wstrzymane, aż przeczytasz {count} wersetów.",
+    "lockDate": "Wt., 20 paź.",
+    "edition": "BG"
+  }
+}
