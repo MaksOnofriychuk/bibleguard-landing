@@ -3,6 +3,32 @@
     "title": "BibleGuard — Read the Bible before you scroll",
     "description": "BibleGuard pauses your distracting apps until you’ve read a few verses. Pick your times, read Scripture first, then open your feed. For iPhone and Android."
   },
+  "seo": {
+    "home": {
+      "title": "BibleGuard — Read the Bible before you scroll",
+      "description": "BibleGuard pauses Instagram, TikTok and other distracting apps until you’ve read a few Bible verses. Pick your times, read Scripture first, then scroll. For iPhone and Android."
+    },
+    "privacy": {
+      "title": "Privacy Policy — BibleGuard",
+      "description": "What the BibleGuard app keeps about you, what stays on your phone, who receives data, for how long, and how to use your privacy rights."
+    },
+    "terms": {
+      "title": "Terms of Use — BibleGuard",
+      "description": "The terms for using BibleGuard and BibleGuard Premium: subscriptions, free trials, renewal, cancellation and refunds through the App Store and Google Play."
+    },
+    "support": {
+      "title": "Support — BibleGuard",
+      "description": "Get help with BibleGuard: contact us, find your Support ID, and read answers about blocking apps, unlocking, streaks, translations, Premium and sign-in."
+    },
+    "delete-account": {
+      "title": "Delete your account — BibleGuard",
+      "description": "How to delete your BibleGuard account and data, in the app or by e-mail: what is deleted, what is kept and for how long."
+    },
+    "404": {
+      "title": "Page not found — BibleGuard",
+      "description": "This page isn’t here. Go to the BibleGuard home page to read the Bible before you scroll."
+    }
+  },
   "nav": {
     "how": "How it works",
     "features": "Features",
@@ -156,7 +182,8 @@
     "contactTitle": "Still need help?",
     "contactBody": "Write to us — we reply within 2 working days.",
     "contactCta": "E-mail support",
-    "notTranslated": "This page is shown in English until its translation is ready."
+    "notTranslated": "This page is shown in English until its translation is ready.",
+    "home": "Home"
   },
   "notFound": {
     "title": "This page isn’t here.",
@@ -170,14 +197,27 @@
     "verseOfDay": "Verse of the day",
     "streak": "7-day streak",
     "best": "Best: 12",
-    "days": ["W", "T", "F", "S", "S", "M", "T"],
+    "days": [
+      "W",
+      "T",
+      "F",
+      "S",
+      "S",
+      "M",
+      "T"
+    ],
     "pausedUntilRead": "Paused until you read",
     "nextBlock": "Next block · 12:00 PM",
     "appsOpen": "Your apps are open",
     "thenPaused": "Then paused until 10:00 AM",
     "readToUnlock": "Read to unlock",
     "blockNow": "Block now",
-    "tabs": ["Today", "Read", "Focus", "You"],
+    "tabs": [
+      "Today",
+      "Read",
+      "Focus",
+      "You"
+    ],
     "shieldTitle": "Instagram is paused",
     "shieldBody": "Read 10 verses to unlock",
     "readNow": "Read now",

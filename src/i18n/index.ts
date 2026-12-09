@@ -27,5 +27,8 @@ export function useUI(l: Locale): UI {
   return own ? merge(en, own) : en;
 }
 
+/** Whether a locale has its own UI strings yet; until then its pages show English and are not offered to search engines. */
+export const hasUI = (l: Locale) => l === defaultLocale || Boolean(files[`./ui/${l}.json`]);
+
 export const fill = (s: string, vars: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));

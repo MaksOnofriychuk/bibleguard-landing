@@ -542,6 +542,14 @@ p {
 .menu-btn {
   display: none;
 }
+.menu-btn .i-menu,
+.menu-btn .i-x {
+  grid-area: 1 / 1;
+}
+.menu-btn[aria-expanded='true'] .i-menu,
+.menu-btn:not([aria-expanded='true']) .i-x {
+  display: none;
+}
 .mobile-nav {
   display: none;
 }
@@ -811,6 +819,9 @@ main {
 }
 .verse-band p .w {
   display: inline-block;
+}
+/* Words start dim only when the script is there to light them. */
+.js .verse-band p .w {
   opacity: 0.12;
   transition: opacity 0.6s var(--ease-out);
 }
@@ -846,6 +857,22 @@ main {
 }
 .steps {
   display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* The three step phones share one place; the active step's phone is shown. */
+.how-sticky > .phone {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+.how-sticky > .phone.on {
+  opacity: 1;
+  transform: none;
 }
 .step {
   min-height: 78vh;
@@ -922,6 +949,9 @@ main {
 
 /* Features */
 .features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
@@ -1028,6 +1058,7 @@ main {
 }
 .ink {
   position: relative;
+  margin: 0;
   border-radius: var(--r-l);
   background: var(--ink);
   color: var(--on-ink);
@@ -1293,8 +1324,10 @@ main {
   font-size: 20px;
   font-style: italic;
 }
-.footer h4 {
+.footer .fh {
   margin: 0 0 16px;
+  font-family: var(--sans);
+  line-height: 1.3;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1330,6 +1363,10 @@ main {
 }
 .footer-bottom p {
   max-width: 60ch;
+}
+.footer-legal {
+  display: grid;
+  gap: 6px;
 }
 .seg {
   display: inline-flex;
@@ -1627,6 +1664,13 @@ main {
     transform: translateY(18px);
     filter: blur(4px);
   }
+}
+main {
+  view-transition-name: main;
+}
+/* The theme switch animates the whole page as one picture, so main must not be cut out of it. */
+html.theme-vt main {
+  view-transition-name: none;
 }
 ::view-transition-old(main) {
   animation: pageOut 0.28s var(--ease-in-out) both;

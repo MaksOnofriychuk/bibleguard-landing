@@ -1,0 +1,61 @@
+---
+// The fixed header: logo, section links, language menu, theme button and the mobile menu.
+// Section links point at the home page of the current language, so they work from the legal pages too.
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import StoreButtons from './StoreButtons.astro';
+import { locales, localeNames, href, type Locale } from '../i18n/config';
+import type { UI } from '../i18n';
+interface Props { locale: Locale; ui: UI; slug?: string }
+const { locale, ui, slug = '' } = Astro.props;
+const home = href(locale);
+const links = [
+  { href: `${home}#how`, label: ui.nav.how },
+  { href: `${home}#features`, label: ui.nav.features },
+  { href: `${home}#translations`, label: ui.nav.translations },
+  { href: `${home}#faq`, label: ui.nav.faq },
+  { href: href(locale, 'support'), label: ui.nav.support },
+];
+const code = (l: Locale) => l.split('-')[0];
+---
+<a class="skip" href="#main">{ui.nav.skip}</a>
+<header class="header" data-header>
+  <div class="wrap header-inner">
+    <a class="logo" href={home} aria-label={ui.nav.home}><Logo /></a>
+    <nav class="nav" aria-label={ui.nav.menu}>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="header-tools">
+      <details class="lang" data-lang>
+        <summary aria-label={`${ui.lang.label}: ${localeNames[locale]}`}>
+          <Icon name="languages" size={16} />
+          <span aria-hidden="true">{code(locale)}</span>
+          <Icon name="chevron-down" size={14} class="chev" />
+        </summary>
+        <ul class="lang-menu">
+          {locales.map((l) => (
+            <li>
+              <a href={href(l, slug)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>
+                <span>{localeNames[l]}</span>
+                <span class="code" aria-hidden="true">{code(l)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label={ui.theme.toggle}>
+        <Icon name="sun" size={18} class="i-sun" />
+        <Icon name="moon" size={18} class="i-moon" />
+      </button>
+      <a class="btn btn-accent btn-small btn-get" href={`${home}#download`}>{ui.nav.download}</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label={ui.nav.menu} data-label-open={ui.nav.menu} data-label-close={ui.nav.close}>
+        <Icon name="menu" size={20} class="i-menu" />
+        <Icon name="x" size={20} class="i-x" />
+      </button>
+    </div>
+  </div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" data-mobile-nav aria-label={ui.nav.menu}>
+  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  <StoreButtons ui={ui} />
+</nav>

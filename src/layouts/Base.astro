@@ -1,0 +1,147 @@
+---
+// Every page's shell: head and SEO, the pre-paint theme script, fonts, the client router, header and footer.
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+// The fonts the first screen needs, preloaded so the headline does not reflow when they arrive.
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import literataCyrillic from '@fontsource-variable/literata/files/literata-cyrillic-opsz-normal.woff2?url';
+import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { locales, defaultLocale, ogLocale, href, cyrillic, type Locale } from '../i18n/config';
+import { useUI } from '../i18n';
+import { site } from '../data/site';
+import { abs, xDefault } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+  /** The page slug ('' for home); undefined for pages without language versions (404). */
+  slug?: string;
+  title: string;
+  description: string;
+  /** The locales with their own indexable version of this page (see src/lib/seo.ts). */
+  alternates?: Locale[];
+  /** JSON-LD nodes for this page; the Organization node is always added. */
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { locale, slug, title, description, alternates = [], jsonLd = [], noindex = false } = Astro.props;
+const ui = useUI(locale);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const asset = (p: string) => `${base}${p}`;
+const S = Astro.site;
+
+const indexable = !noindex && slug !== undefined && alternates.includes(locale);
+// A page without its own translation shows English, so its canonical is the English page when that is indexable.
+const canonicalLocale = indexable ? locale : alternates.includes(defaultLocale) ? defaultLocale : locale;
+const canonical = slug !== undefined ? abs(href(canonicalLocale, slug), S) : undefined;
+const robots = indexable || (slug !== undefined && alternates.length > 0) ? undefined : 'noindex, follow';
+const ogImage = abs(asset(`og/${locale.toLowerCase()}.png`), S);
+const pageUrl = slug !== undefined ? abs(href(locale, slug), S) : abs(base, S);
+
+const org = {
+  '@type': 'Organization',
+  '@id': abs(`${base}#org`, S),
+  name: site.publisher,
+  legalName: site.publisherFull,
+  url: abs(base, S),
+  email: site.email,
+  taxID: site.nip,
+  identifier: [{ '@type': 'PropertyValue', propertyID: 'REGON', value: site.regon }],
+  logo: abs(asset('icon-512.png'), S),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    postalCode: site.postalCode,
+    addressLocality: site.city,
+    addressCountry: site.country,
+  },
+  brand: { '@type': 'Brand', name: site.name },
+};
+const ld = { '@context': 'https://schema.org', '@graph': [org, ...jsonLd] };
+const fonts = cyrillic(locale) ? [literataCyrillic, interCyrillic] : [newsreaderLatin, figtreeLatin];
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {indexable && alternates.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, slug), S)} />)}
+    {indexable && <link rel="alternate" hreflang="x-default" href={abs(xDefault(slug!, alternates), S)} />}
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-itunes-app" content={`app-id=${site.appStoreId}`} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="manifest" href={asset('manifest.webmanifest')} />
+    {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical ?? pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {indexable && alternates.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+
+    {/* Before paint: the stored theme (system | light | dark) becomes data-theme, so there is no flash.
+        The router replaces <html>'s attributes on every navigation, hence the re-run on astro:after-swap. */}
+    <script is:inline>
+      (() => {
+        const mq = matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          let pref = 'system';
+          try {
+            pref = localStorage.getItem('theme') || 'system';
+          } catch {}
+          const root = document.documentElement;
+          root.dataset.theme = pref === 'dark' || (pref === 'system' && mq.matches) ? 'dark' : 'light';
+          root.dataset.themePref = pref;
+          root.classList.add('js');
+        };
+        apply();
+        if (!window.__bgTheme) {
+          window.__bgTheme = apply;
+          document.addEventListener('astro:after-swap', () => window.__bgTheme());
+          mq.addEventListener('change', () => window.__bgTheme());
+        }
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <Header locale={locale} ui={ui} slug={slug ?? ''} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} ui={ui} />
+    <script>
+      import '../scripts/ui';
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

@@ -2,6 +2,7 @@
 // An iPhone drawn in HTML, with a screen rebuilt from the app's Figma frames (TD-01, TD-03, BL-01,
 // BL-02, RD-01, WG-01). It follows the site's theme and language, and stays sharp at any size.
 import Icon from './Icon.astro';
+import '../styles/phone.css';
 import type { UI } from '../i18n';
 import { fill } from '../i18n';
 
@@ -81,7 +82,7 @@ const dark = screen === 'lock';
             <span>{p.shieldBody}</span>
           </div>
           <div class="shield-btns">
-            <div class="pbtn pbtn-ink">{p.readNow}</div>
+            <div class="pbtn pbtn-accent">{p.readNow}</div>
             <div class="pbtn-text">{p.notNow}</div>
           </div>
         </div>
@@ -129,12 +130,12 @@ const dark = screen === 'lock';
           <div class="lk-widget"><q>{lamp.text.length > 44 ? lamp.text.slice(0, lamp.text.lastIndexOf(' ', 40)) + '…' : lamp.text}</q><small>{lamp.ref}</small></div>
           <div class="lk-pushes">
             <div class="push" style="--d:0">
-              <span class="push-ic"><svg viewBox="4 8 32 28"><path d="M18.8 12C15.2 10.2 10 9.8 5.2 10.8V28.4C10 27.4 15.2 27.8 18.8 29.6V12Z" fill="currentColor" /><path d="M21.2 12C24.8 10.2 30 9.8 34.8 10.8V28.4C30 27.4 24.8 27.8 21.2 29.6V12Z" fill="currentColor" /></svg></span>
+              <span class="push-ic"><svg viewBox="4 8 32 28"><path d="M18.8 12C15.2 10.2 10 9.8 5.2 10.8V28.4C10 27.4 15.2 27.8 18.8 29.6V12Z" fill="currentColor" /><path d="M21.2 12C24.8 10.2 30 9.8 34.8 10.8V28.4C30 27.4 24.8 27.8 21.2 29.6V12Z" fill="currentColor" /><path d="M18.8 11.2H21.2V33.2L20 31.6L18.8 33.2V11.2Z" fill="#1c3f24" /></svg></span>
               <div><b>{p.pushUnlockedTitle}</b><span>{p.pushUnlockedBody}</span></div>
               <em>{p.pushNow}</em>
             </div>
             <div class="push" style="--d:1">
-              <span class="push-ic"><svg viewBox="4 8 32 28"><path d="M18.8 12C15.2 10.2 10 9.8 5.2 10.8V28.4C10 27.4 15.2 27.8 18.8 29.6V12Z" fill="currentColor" /><path d="M21.2 12C24.8 10.2 30 9.8 34.8 10.8V28.4C30 27.4 24.8 27.8 21.2 29.6V12Z" fill="currentColor" /></svg></span>
+              <span class="push-ic"><svg viewBox="4 8 32 28"><path d="M18.8 12C15.2 10.2 10 9.8 5.2 10.8V28.4C10 27.4 15.2 27.8 18.8 29.6V12Z" fill="currentColor" /><path d="M21.2 12C24.8 10.2 30 9.8 34.8 10.8V28.4C30 27.4 24.8 27.8 21.2 29.6V12Z" fill="currentColor" /><path d="M18.8 11.2H21.2V33.2L20 31.6L18.8 33.2V11.2Z" fill="#1c3f24" /></svg></span>
               <div><b>{p.pushMorningTitle}</b><span>{p.pushMorningBody}</span></div>
               <em>7:00</em>
             </div>

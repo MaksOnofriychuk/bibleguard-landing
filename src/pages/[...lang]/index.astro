@@ -1,0 +1,240 @@
+---
+// The landing page, one per language: hero, verse band, how it works, features and showcase,
+// translations, FAQ and the download call to action.
+import Base from '../../layouts/Base.astro';
+import Phone from '../../components/Phone.astro';
+import Icon from '../../components/Icon.astro';
+import Logo from '../../components/Logo.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { locales, localeNames, segment, href, type Locale } from '../../i18n/config';
+import { useUI } from '../../i18n';
+import { site } from '../../data/site';
+import verses from '../../data/verses.json';
+import { abs, homeLocales } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: segment(locale) || undefined }, props: { locale } }));
+}
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = useUI(locale);
+const v = verses[locale];
+const phone = { ui, lamp: v.lamp, heart: v.heart };
+
+// The headline's accent phrase sits on its own line, in italic green.
+const [titleHead, titleTail] = (() => {
+  const i = ui.hero.title.indexOf(ui.hero.titleAccent);
+  return i < 0 ? [ui.hero.title, ''] : [ui.hero.title.slice(0, i).trim(), ui.hero.title.slice(i + ui.hero.titleAccent.length)];
+})();
+const hasAccent = ui.hero.title.includes(ui.hero.titleAccent);
+
+const words = v.heart.text.split(/\s+/);
+const stepScreens = ['today', 'reading', 'unlocked'] as const;
+const stepLabels = [ui.phone.pausedUntilRead, ui.phone.beforeScroll, ui.phone.appsOpen];
+
+const S = Astro.site;
+const home = abs(href(locale), S);
+const jsonLd = [
+  {
+    '@type': 'MobileApplication',
+    '@id': abs(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}#app`, S),
+    name: site.name,
+    description: ui.seo.home.description,
+    url: home,
+    operatingSystem: 'iOS, Android',
+    applicationCategory: 'LifestyleApplication',
+    inLanguage: locales.map((l) => l),
+    installUrl: [site.appStore, site.googlePlay],
+    // No price or rating is published on purpose: neither is invented here.
+    offers: [
+      { '@type': 'Offer', url: site.appStore, availability: 'https://schema.org/InStock' },
+      { '@type': 'Offer', url: site.googlePlay, availability: 'https://schema.org/InStock' },
+    ],
+    publisher: { '@id': abs(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}#org`, S) },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${home}#faq`,
+    inLanguage: locale,
+    mainEntity: ui.faq.items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<Base locale={locale} slug="" title={ui.seo.home.title} description={ui.seo.home.description} alternates={homeLocales()} jsonLd={jsonLd}>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow fade-in" style="--i:0">{ui.hero.eyebrow}</span>
+        <h1>
+          <span class="line"><span style="--i:0">{hasAccent ? titleHead : ui.hero.title}</span></span>
+          {hasAccent && <span class="line"><span style="--i:1"><em class="accent-ink">{ui.hero.titleAccent}</em>{titleTail}</span></span>}
+        </h1>
+        <p class="lead fade-in" style="--i:1">{ui.hero.body}</p>
+        <div class="hero-actions fade-in" style="--i:2">
+          <StoreButtons ui={ui} />
+          <a class="link-arrow" href="#how">{ui.hero.secondary}<Icon name="arrow-right" size={18} /></a>
+        </div>
+        <p class="hero-note fade-in" style="--i:3">{ui.hero.note}</p>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-parallax">
+          <div class="hero-phone left" style="--i:1">
+            <div class="phone-tilt"><div class="float"><Phone screen="shield" {...phone} label={ui.phone.shieldTitle} /></div></div>
+          </div>
+          <div class="hero-phone center" style="--i:0">
+            <div class="phone-tilt"><div class="float"><Phone screen="today" {...phone} label={ui.phone.today} /></div></div>
+          </div>
+          <div class="hero-phone right" style="--i:2">
+            <div class="phone-tilt"><div class="float"><Phone screen="reading" {...phone} live label={ui.phone.beforeScroll} /></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="verse-band" aria-labelledby="verse-label">
+    <div class="wrap">
+      <blockquote lang={locale}>
+        <span class="label" id="verse-label">{ui.verse.label}</span>
+        <p>{words.map((w, i) => <><span class="w">{w}</span>{i < words.length - 1 ? ' ' : ''}</>)}</p>
+        <cite>{v.heart.ref} · {v.edition}</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">{ui.how.eyebrow}</span>
+        <h2 id="how-title">{ui.how.title}</h2>
+        <p class="lead">{ui.how.body}</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-sticky">
+          {stepScreens.map((s, i) => <Phone screen={s} {...phone} live={s === 'reading'} class={i === 0 ? 'on' : undefined} label={stepLabels[i]} />)}
+        </div>
+        <ol class="steps" role="list">
+          {ui.how.steps.map((step, i) => (
+            <li class:list={['step', { active: i === 0 }]} data-step>
+              <span class="step-num" aria-hidden="true">{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+              <div class="step-phone"><Phone screen={stepScreens[i]} {...phone} label={stepLabels[i]} /></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">{ui.features.eyebrow}</span>
+        <h2 id="features-title">{ui.features.title}</h2>
+      </div>
+      <ul class="features" role="list">
+        {ui.features.items.map((f, i) => (
+          <li class="feature" data-reveal style={`--i:${i % 3}`}>
+            <span class="feature-icon"><Icon name={f.icon} size={24} /></span>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="showcase">
+        <figure data-reveal="scale" style="--i:0">
+          <Phone screen="feed" {...phone} label={ui.features.items[0].title} />
+          <figcaption>{ui.features.items[0].title}</figcaption>
+        </figure>
+        <figure data-reveal="scale" style="--i:1">
+          <Phone screen="lock" {...phone} label={ui.features.items[3].title} />
+          <figcaption>{ui.features.items[3].title}</figcaption>
+        </figure>
+        <figure data-reveal="scale" style="--i:2">
+          <Phone screen="unlocked" {...phone} label={ui.how.steps[2].title} />
+          <figcaption>{ui.how.steps[2].title}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="translations" aria-labelledby="tr-title">
+    <div class="wrap tr-grid">
+      <div>
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">{ui.translations.eyebrow}</span>
+          <h2 id="tr-title">{ui.translations.title}</h2>
+          <p class="lead">{ui.translations.body}</p>
+        </div>
+        <ul class="tr-list" data-reveal>
+          {locales.map((l) => (
+            <li class:list={{ on: l === locale }} data-ink-item>
+              <span class="lname" lang={l}>{localeNames[l]}</span>
+              <span class="ename" lang={l}>{verses[l].edition}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure class="ink" data-ink data-index={locales.indexOf(locale)} data-reveal="scale">
+        <figcaption class="label">{ui.translations.caption}</figcaption>
+        <div class="ink-stack" aria-live="polite">
+          {locales.map((l) => (
+            <div lang={l} class:list={{ on: l === locale }} aria-hidden={l === locale ? 'false' : 'true'}>
+              <q>{verses[l].lamp.text}</q>
+              <small>{verses[l].lamp.ref} · {verses[l].edition}</small>
+            </div>
+          ))}
+        </div>
+        <div class="ink-dots">
+          {locales.map((l) => (
+            <button type="button" class:list={{ on: l === locale }} aria-pressed={l === locale ? 'true' : 'false'} aria-label={localeNames[l]}></button>
+          ))}
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">{ui.faq.eyebrow}</span>
+        <h2 id="faq-title">{ui.faq.title}</h2>
+      </div>
+      <div class="faq" data-reveal>
+        {ui.faq.items.map((f, i) => (
+          <details>
+            <summary><span>{f.q}</span><span class="plus" aria-hidden="true"><Icon name="plus" size={18} /></span></summary>
+            <div class="answer"><div>
+              <p>
+                {f.a}
+                {i === ui.faq.items.length - 1 && <> <a href={href(locale, 'delete-account')}>{ui.footer.deleteAccount}</a></>}
+              </p>
+            </div></div>
+          </details>
+        ))}
+      </div>
+      <p class="faq-more"><a class="link-arrow" href={href(locale, 'support')}>{ui.faq.more}<Icon name="arrow-right" size={18} /></a></p>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta" data-reveal="scale">
+        <div>
+          <h2 id="cta-title">{ui.cta.title}</h2>
+          <p>{ui.cta.body}</p>
+        </div>
+        <div class="cta-side">
+          <Logo size={64} wordmark={false} class="cta-mark" />
+          <StoreButtons ui={ui} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

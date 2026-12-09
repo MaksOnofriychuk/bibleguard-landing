@@ -1,0 +1,63 @@
+---
+// The footer: brand, link columns, publisher facts (src/data/site.ts) and the System / Light / Dark control.
+import Logo from './Logo.astro';
+import { href, type Locale } from '../i18n/config';
+import type { UI } from '../i18n';
+import { site } from '../data/site';
+interface Props { locale: Locale; ui: UI }
+const { locale, ui } = Astro.props;
+const f = ui.footer;
+const home = href(locale);
+const cols = [
+  {
+    title: f.product,
+    links: [
+      { href: `${home}#how`, label: ui.nav.how },
+      { href: `${home}#features`, label: ui.nav.features },
+      { href: `${home}#translations`, label: ui.nav.translations },
+      { href: `${home}#faq`, label: ui.nav.faq },
+    ],
+  },
+  {
+    title: f.help,
+    links: [
+      { href: href(locale, 'support'), label: f.support },
+      { href: href(locale, 'delete-account'), label: f.deleteAccount },
+      { href: `mailto:${site.email}`, label: site.email },
+    ],
+  },
+  {
+    title: f.legal,
+    links: [
+      { href: href(locale, 'privacy'), label: f.privacy },
+      { href: href(locale, 'terms'), label: f.terms },
+    ],
+  },
+];
+const themes = ['system', 'light', 'dark'] as const;
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href={home} aria-label={ui.nav.home}><Logo /></a>
+        <p>{f.tagline}</p>
+      </div>
+      {cols.map((c) => (
+        <nav aria-label={c.title}>
+          <h2 class="fh">{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <p>{f.publisher} NIP {site.nip} · REGON {site.regon} · {site.address}</p>
+        <p>© {site.year} {site.publisherFull}. {f.rights} {f.noCookies}</p>
+      </div>
+      <div class="seg" role="group" aria-label={ui.theme.label}>
+        {themes.map((t) => <button type="button" data-theme-set={t} aria-pressed="false">{ui.theme[t]}</button>)}
+      </div>
+    </div>
+  </div>
+</footer>
