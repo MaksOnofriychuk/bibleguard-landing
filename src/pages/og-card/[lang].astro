@@ -1,0 +1,119 @@
+---
+// The share image (public/og/<locale>.png) as a page: scripts/og.mjs opens it in headless Chrome at
+// 1200×630 and saves a screenshot. It exists only under `astro dev`: in a build getStaticPaths returns
+// no paths, so the card never ships and never shows up on the site.
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '@fontsource-variable/inter';
+import '../../styles/global.css';
+import Logo from '../../components/Logo.astro';
+import Phone from '../../components/Phone.astro';
+import { locales, type Locale } from '../../i18n/config';
+import { useUI } from '../../i18n';
+import verses from '../../data/verses.json';
+
+export function getStaticPaths() {
+  if (import.meta.env.PROD) return [];
+  return locales.map((locale) => ({ params: { lang: locale.toLowerCase() }, props: { locale } }));
+}
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = useUI(locale);
+const v = verses[locale];
+const i = ui.hero.title.indexOf(ui.hero.titleAccent);
+const head = i < 0 ? ui.hero.title : ui.hero.title.slice(0, i).trim();
+const tail = i < 0 ? '' : ui.hero.title.slice(i + ui.hero.titleAccent.length);
+---
+<!doctype html>
+<html lang={locale} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>og card · {locale}</title>
+  </head>
+  <body>
+    <div class="card">
+      <div class="copy">
+        <Logo size={44} />
+        <div class="text">
+          <span class="eyebrow">{ui.hero.eyebrow}</span>
+          <h1>{head}{i >= 0 && <><br /><em class="accent-ink">{ui.hero.titleAccent}</em>{tail}</>}</h1>
+        </div>
+        <p class="note">{ui.hero.note}</p>
+      </div>
+      <div class="stage">
+        <Phone screen="today" ui={ui} lamp={v.lamp} heart={v.heart} label={ui.phone.today} />
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  /* Fixed to the 1200×630 Open Graph frame; nothing here responds to the viewport. */
+  body {
+    margin: 0;
+    min-height: 0;
+    transition: none;
+  }
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    background: var(--bg);
+  }
+  /* The hero's soft green glow, behind the phone. */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: -30% -20% -40% 30%;
+    background: radial-gradient(closest-side, var(--glow), transparent 70%);
+  }
+  .copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 0 60px 80px;
+  }
+  .copy :global(.logo-word) {
+    font-size: 36px;
+  }
+  .text {
+    display: grid;
+    gap: 24px;
+  }
+  .eyebrow {
+    font-size: 17px;
+  }
+  .eyebrow::before {
+    width: 24px;
+  }
+  h1 {
+    font-size: 76px;
+    line-height: 1.04;
+    text-wrap: balance;
+    max-width: 700px;
+  }
+  .note {
+    margin: 0;
+    font-size: 22px;
+    color: var(--muted);
+  }
+  .stage {
+    position: relative;
+  }
+  /* One phone, cropped by the bottom edge so the screen's top half (the verse of the day) carries it. */
+  .stage :global(.phone) {
+    position: absolute;
+    top: 64px;
+    left: 20px;
+    width: 330px;
+  }
+</style>
