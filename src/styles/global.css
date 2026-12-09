@@ -529,7 +529,7 @@ p {
   background: var(--accent-text);
 }
 .lang-menu .code {
-  color: var(--tertiary);
+  color: var(--muted);
   font-size: 12px;
   text-transform: uppercase;
 }
@@ -678,7 +678,7 @@ main {
 }
 .hero-note {
   font-size: 14px;
-  color: var(--tertiary);
+  color: var(--muted);
 }
 .hero .fade-in {
   animation: fadeUp 0.8s var(--ease-out) both;
@@ -832,13 +832,14 @@ main {
 .verse-band p .w {
   display: inline-block;
 }
-/* Words start dim only when the script is there to light them. */
+/* Words start dim only when the script is there to light them. They are dimmed to the tertiary grey
+   rather than faded out, so even unlit the verse keeps the 3:1 contrast its large type needs. */
 .js .verse-band p .w {
-  opacity: 0.12;
-  transition: opacity 0.6s var(--ease-out);
+  color: var(--tertiary);
+  transition: color 0.6s var(--ease-out);
 }
 .verse-band p .w.on {
-  opacity: 1;
+  color: var(--scripture);
 }
 .verse-band cite {
   font-style: normal;
@@ -1344,7 +1345,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--tertiary);
+  color: var(--muted);
 }
 .footer ul {
   list-style: none;
@@ -1371,7 +1372,7 @@ main {
   align-items: center;
   gap: 20px;
   font-size: 14px;
-  color: var(--tertiary);
+  color: var(--muted);
 }
 .footer-bottom p {
   max-width: 60ch;
@@ -1481,7 +1482,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--tertiary);
+  color: var(--muted);
   margin-bottom: 14px;
 }
 .toc ol {
@@ -1572,7 +1573,7 @@ main {
   font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--tertiary);
+  color: var(--muted);
 }
 .prose blockquote {
   margin-inline: 0;
@@ -1732,7 +1733,7 @@ html.theme-vt::view-transition-group(*) {
     filter: none;
   }
   .js .verse-band p .w {
-    opacity: 1;
+    color: var(--scripture);
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

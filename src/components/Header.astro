@@ -27,7 +27,8 @@ const code = (l: Locale) => l.split('-')[0];
     </nav>
     <div class="header-tools">
       <details class="lang" data-lang>
-        <summary aria-label={`${ui.lang.label}: ${localeNames[locale]}`}>
+        {/* The name ends with the visible code ("UK"), so voice users can say what they see (WCAG 2.5.3). */}
+        <summary aria-label={`${ui.lang.label}: ${localeNames[locale]} (${code(locale).toUpperCase()})`}>
           <Icon name="languages" size={16} />
           <span aria-hidden="true">{code(locale)}</span>
           <Icon name="chevron-down" size={14} class="chev" />
