@@ -25,8 +25,10 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 40px -12px rgba(0, 0, 0, 0.18);
   --phone-shadow: 0 50px 100px -30px rgba(10, 10, 10, 0.35), 0 30px 60px -40px rgba(10, 10, 10, 0.4);
 
-  --serif: 'Newsreader Variable', 'Literata Variable', Georgia, serif;
-  --sans: 'Figtree Variable', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Each stack names its metric-matched fallback (src/styles/fonts.css) before the generic ones, so text
+     drawn before the web fonts arrive takes the same room and the swap shifts nothing. */
+  --serif: 'Newsreader Variable', 'Literata Variable', 'Newsreader Fallback', Georgia, serif;
+  --sans: 'Figtree Variable', 'Inter Variable', 'Figtree Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --r-s: 8px;
   --r-m: 16px;
@@ -69,8 +71,8 @@
 /* Cyrillic: the app pairs Literata with Inter (tokens.json · type.families.Cyrl). */
 :root:lang(uk),
 :root:lang(ru) {
-  --serif: 'Literata Variable', Georgia, serif;
-  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Literata Variable', 'Literata Fallback', Georgia, serif;
+  --sans: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 *,
@@ -385,7 +387,7 @@ p {
   color: var(--text);
 }
 .logo-word {
-  font-family: 'Newsreader Variable', Georgia, serif;
+  font-family: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
   font-size: 23px;
   letter-spacing: -0.01em;
 }
@@ -1115,14 +1117,14 @@ main {
 }
 .ink-stack q {
   quotes: none;
-  font-family: 'Newsreader Variable', 'Literata Variable', Georgia, serif;
+  font-family: 'Newsreader Variable', 'Literata Variable', 'Newsreader Fallback', Georgia, serif;
   font-size: clamp(26px, 3vw, 38px);
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 .ink-stack q:lang(uk),
 .ink-stack q:lang(ru) {
-  font-family: 'Literata Variable', Georgia, serif;
+  font-family: 'Literata Variable', 'Literata Fallback', Georgia, serif;
   font-size: clamp(23px, 2.6vw, 33px);
 }
 .ink-stack small {

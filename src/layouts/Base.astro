@@ -1,28 +1,8 @@
 ---
 // Every page's shell: head and SEO, the pre-paint theme script, fonts, the client router, header and footer.
 import { ClientRouter } from 'astro:transitions';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource-variable/figtree';
-import '@fontsource-variable/literata/opsz.css';
-import '@fontsource-variable/literata/opsz-italic.css';
-import '@fontsource-variable/inter';
 import '../styles/global.css';
-// The fonts the first screen needs, preloaded so the headline does not reflow when they arrive.
-import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
-import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
-import literataCyrillic from '@fontsource-variable/literata/files/literata-cyrillic-opsz-normal.woff2?url';
-import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
-// The hero's accent line is italic, and Cyrillic copy carries Latin words ("BibleGuard", "iPhone"):
-// without these the headline and lead re-wrap when the fonts land, which Lighthouse measured as a
-// 0.21 layout shift on /uk/ at desktop width.
-import newsreaderLatinItalic from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2?url';
-import literataCyrillicItalic from '@fontsource-variable/literata/files/literata-cyrillic-opsz-italic.woff2?url';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-// Polish needs the latin-ext subsets on the first screen ("Biblię", "przewijać").
-import newsreaderLatinExt from '@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-normal.woff2?url';
-import newsreaderLatinExtItalic from '@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-italic.woff2?url';
-import figtreeLatinExt from '@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2?url';
+import FontFaces from '../components/FontFaces.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { locales, defaultLocale, ogLocale, href, cyrillic, type Locale } from '../i18n/config';
@@ -78,14 +58,16 @@ const org = {
 };
 const ld = { '@context': 'https://schema.org', '@graph': [org, ...jsonLd] };
 const isHome = slug === '';
-const fonts = cyrillic(locale)
-  ? [literataCyrillic, interCyrillic, interLatin, ...(isHome ? [literataCyrillicItalic] : [])]
-  : [
-      newsreaderLatin,
-      figtreeLatin,
-      ...(isHome ? [newsreaderLatinItalic] : []),
-      ...(locale === 'pl' ? [newsreaderLatinExt, figtreeLatinExt, ...(isHome ? [newsreaderLatinExtItalic] : [])] : []),
-    ];
+// Preload only what the first screen is set in, so those bytes are all that race the stylesheet. Home:
+// the headline's roman and its italic accent line. Other pages: the title's serif and the body's sans.
+// Everything else arrives through its @font-face rule, and the metric-matched fallbacks in fonts.css
+// keep the swap from moving the layout. Polish takes the Latin files too: the few Extended-A letters
+// in its headline ("Biblię") swap in from a small file without re-wrapping the line.
+const fonts = (
+  cyrillic(locale)
+    ? ['literata-cyrillic', isHome ? 'literata-cyrillic-italic' : 'inter-cyrillic']
+    : ['newsreader-latin', isHome ? 'newsreader-latin-italic' : 'figtree-latin']
+).map((f) => asset(`fonts/${f}.woff2`));
 ---
 <!doctype html>
 <html lang={locale}>
@@ -107,6 +89,7 @@ const fonts = cyrillic(locale)
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="manifest" href={asset('manifest.webmanifest')} />
     {fonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    <FontFaces />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

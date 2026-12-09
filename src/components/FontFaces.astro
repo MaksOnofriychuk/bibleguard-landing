@@ -1,0 +1,14 @@
+---
+// The @font-face rules that scripts/fonts.py generates into src/styles/fonts.css, inlined in <head> with
+// the site's base path. Inline, the browser knows every font file as soon as it parses the head; and the
+// paths hold under `astro dev` too, which does not prefix a stylesheet's root-relative url() with the base.
+import rules from '../styles/fonts.css?raw';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const css = rules
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replaceAll("url('/fonts/", `url('${base}fonts/`)
+  .trim();
+---
+<style is:inline set:html={css}></style>
