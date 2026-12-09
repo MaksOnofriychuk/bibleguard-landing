@@ -229,8 +229,8 @@ function readingPhones() {
     const verses = [...phone.querySelectorAll<HTMLElement>('.rd-verse')];
     const count = phone.querySelector<HTMLElement>('.rd-count');
     const template = count?.dataset.template ?? '';
-    const total = 10;
-    let done = 3;
+    const total = Number(count?.dataset.total) || 10;
+    let done = Math.min(3, total);
     const render = () => {
       phone.style.setProperty('--p', String(done / total));
       if (count) count.textContent = template.replace('{done}', String(done)).replace('{total}', String(total));
@@ -263,8 +263,13 @@ function cleanup() {
   cleanups = [];
 }
 
-document.addEventListener('astro:page-load', () => {
-  cleanup();
-  init();
-});
-document.addEventListener('astro:before-swap', cleanup);
+// Registered once per page lifetime, for the same reason as in ui.ts.
+const w = window as Window & { __bgMotion?: boolean };
+if (!w.__bgMotion) {
+  w.__bgMotion = true;
+  document.addEventListener('astro:page-load', () => {
+    cleanup();
+    init();
+  });
+  document.addEventListener('astro:before-swap', cleanup);
+}

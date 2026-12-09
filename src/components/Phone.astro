@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import '../styles/phone.css';
 import type { UI } from '../i18n';
 import { fill } from '../i18n';
+import { site } from '../data/site';
 
 type Screen = 'today' | 'unlocked' | 'shield' | 'reading' | 'feed' | 'lock';
 interface Verse { text: string; ref: string }
@@ -20,6 +21,8 @@ interface Props {
 }
 const { screen, ui, lamp, heart, class: cls, live = false, label } = Astro.props;
 const p = ui.phone;
+// The numbers the screens quote are the app's defaults, kept in src/data/site.ts.
+const nums = { count: site.unlockVerses, minutes: site.unlockMinutes, total: site.unlockVerses };
 const apps = [
   { name: 'Instagram', icon: 'camera' },
   { name: 'TikTok', icon: 'music' },
@@ -79,7 +82,7 @@ const dark = screen === 'lock';
           <div class="shield-msg">
             <svg class="shield-mark" viewBox="4 8 32 28" aria-hidden="true"><path d="M18.8 12C15.2 10.2 10 9.8 5.2 10.8V28.4C10 27.4 15.2 27.8 18.8 29.6V12Z" fill="currentColor" /><path d="M21.2 12C24.8 10.2 30 9.8 34.8 10.8V28.4C30 27.4 24.8 27.8 21.2 29.6V12Z" fill="currentColor" /><path d="M18.8 11.2H21.2V33.2L20 31.6L18.8 33.2V11.2Z" fill="#2E5D4B" /></svg>
             <b>{p.shieldTitle}</b>
-            <span>{p.shieldBody}</span>
+            <span>{fill(p.shieldBody, nums)}</span>
           </div>
           <div class="shield-btns">
             <div class="pbtn pbtn-accent">{p.readNow}</div>
@@ -102,7 +105,7 @@ const dark = screen === 'lock';
           </div>
           <div class="rd-bottom">
             <div class="rd-prog"><i></i></div>
-            <div class="rd-count" data-template={p.progress}>{fill(p.progress, { done: 3, total: 10 })}</div>
+            <div class="rd-count" data-template={p.progress} data-total={site.unlockVerses}>{fill(p.progress, { done: 3, total: site.unlockVerses })}</div>
             <div class="pbtn pbtn-accent">{p.nextVerse}</div>
           </div>
         </div>
@@ -131,12 +134,12 @@ const dark = screen === 'lock';
           <div class="lk-pushes">
             <div class="push" style="--d:0">
               <span class="push-ic"><svg viewBox="4 8 32 28"><path d="M18.8 12C15.2 10.2 10 9.8 5.2 10.8V28.4C10 27.4 15.2 27.8 18.8 29.6V12Z" fill="currentColor" /><path d="M21.2 12C24.8 10.2 30 9.8 34.8 10.8V28.4C30 27.4 24.8 27.8 21.2 29.6V12Z" fill="currentColor" /><path d="M18.8 11.2H21.2V33.2L20 31.6L18.8 33.2V11.2Z" fill="#1c3f24" /></svg></span>
-              <div><b>{p.pushUnlockedTitle}</b><span>{p.pushUnlockedBody}</span></div>
+              <div><b>{p.pushUnlockedTitle}</b><span>{fill(p.pushUnlockedBody, nums)}</span></div>
               <em>{p.pushNow}</em>
             </div>
             <div class="push" style="--d:1">
               <span class="push-ic"><svg viewBox="4 8 32 28"><path d="M18.8 12C15.2 10.2 10 9.8 5.2 10.8V28.4C10 27.4 15.2 27.8 18.8 29.6V12Z" fill="currentColor" /><path d="M21.2 12C24.8 10.2 30 9.8 34.8 10.8V28.4C30 27.4 24.8 27.8 21.2 29.6V12Z" fill="currentColor" /><path d="M18.8 11.2H21.2V33.2L20 31.6L18.8 33.2V11.2Z" fill="#1c3f24" /></svg></span>
-              <div><b>{p.pushMorningTitle}</b><span>{p.pushMorningBody}</span></div>
+              <div><b>{p.pushMorningTitle}</b><span>{fill(p.pushMorningBody, nums)}</span></div>
               <em>7:00</em>
             </div>
           </div>

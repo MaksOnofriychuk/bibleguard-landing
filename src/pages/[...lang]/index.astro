@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import Logo from '../../components/Logo.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { locales, localeNames, segment, href, type Locale } from '../../i18n/config';
-import { useUI } from '../../i18n';
+import { useUI, fill } from '../../i18n';
 import { site } from '../../data/site';
 import verses from '../../data/verses.json';
 import { abs, homeLocales } from '../../lib/seo';
@@ -29,6 +29,8 @@ const [titleHead, titleTail] = (() => {
 })();
 const hasAccent = ui.hero.title.includes(ui.hero.titleAccent);
 
+// The copy quotes the app's defaults ({count} verses, {minutes} minutes) from src/data/site.ts.
+const nums = { count: site.unlockVerses, minutes: site.unlockMinutes };
 const words = v.heart.text.split(/\s+/);
 const stepScreens = ['today', 'reading', 'unlocked'] as const;
 const stepLabels = [ui.phone.pausedUntilRead, ui.phone.beforeScroll, ui.phone.appsOpen];
@@ -60,7 +62,7 @@ const jsonLd = [
     mainEntity: ui.faq.items.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      acceptedAnswer: { '@type': 'Answer', text: fill(f.a, nums) },
     })),
   },
 ];
@@ -123,7 +125,7 @@ const jsonLd = [
             <li class:list={['step', { active: i === 0 }]} data-step>
               <span class="step-num" aria-hidden="true">{i + 1}</span>
               <h3>{step.title}</h3>
-              <p>{step.body}</p>
+              <p>{fill(step.body, nums)}</p>
               <div class="step-phone"><Phone screen={stepScreens[i]} {...phone} label={stepLabels[i]} /></div>
             </li>
           ))}
@@ -212,7 +214,7 @@ const jsonLd = [
             <summary><span>{f.q}</span><span class="plus" aria-hidden="true"><Icon name="plus" size={18} /></span></summary>
             <div class="answer"><div>
               <p>
-                {f.a}
+                {fill(f.a, nums)}
                 {i === ui.faq.items.length - 1 && <> <a href={href(locale, 'delete-account')}>{ui.footer.deleteAccount}</a></>}
               </p>
             </div></div>

@@ -1,6 +1,6 @@
 ---
-title: Support
-description: Get help with BibleGuard: contact us, find your Support ID, and read answers about blocking, unlocking, streaks, translations, Premium and sign-in.
+title: "Support"
+description: "Get help with BibleGuard: contact us, find your Support ID, and read answers about blocking, unlocking, streaks, translations, Premium and sign-in."
 updated: 2026-12-09
 draft: true
 ---
@@ -9,7 +9,7 @@ We are glad to help with anything in BibleGuard, whether it is a question, a pro
 
 ## 1. How to contact us
 
-E-mail **[support@bibleguard.app](mailto:support@bibleguard.app)**. We reply within **2 working days**.
+E-mail **[{{email}}](mailto:{{email}})**. We reply within **2 working days**. <!-- REVIEW: contact e-mail pending -->
 
 To help us help you faster, please include:
 

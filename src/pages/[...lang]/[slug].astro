@@ -1,0 +1,109 @@
+---
+// The legal and help pages (privacy, terms, support, delete-account) in every language, from the
+// "pages" content collection. A language without its own file shows the English text with a notice.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { locales, defaultLocale, pageSlugs, segment, href, type Locale } from '../../i18n/config';
+import { useUI } from '../../i18n';
+import { site } from '../../data/site';
+import { abs, legalLocales, pageId } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages');
+  return locales.flatMap((locale) =>
+    pageSlugs.map((slug) => {
+      const own = entries.find((e) => e.id === pageId(locale, slug));
+      const entry = own ?? entries.find((e) => e.id === pageId(defaultLocale, slug));
+      if (!entry) throw new Error(`No English text for the page "${slug}"`);
+      return {
+        params: { lang: segment(locale) || undefined, slug },
+        props: { locale, slug, entry, translated: Boolean(own) },
+      };
+    }),
+  );
+}
+
+type Entry = Awaited<ReturnType<typeof getCollection<'pages'>>>[number];
+interface Props { locale: Locale; slug: string; entry: Entry; translated: boolean }
+const { locale, slug, entry, translated } = Astro.props;
+const ui = useUI(locale);
+const { title, description, updated, draft } = entry.data;
+// The page's text is in the entry's language, which differs from the locale when it falls back.
+const textLang = translated ? locale : defaultLocale;
+
+// Internal links are written as {{base}}/<slug> in Markdown and point at this language's page; the
+// contact address is written as {{email}} so that src/data/site.ts stays its only source.
+// Markdown percent-encodes the braces inside link URLs, so both spellings are matched.
+// While site.email is null no address is shown: the Support page is linked instead, and on the
+// Support page itself a neutral "coming soon" line stands in.
+// The editors' <!-- REVIEW --> notes are dropped so they never reach the published HTML.
+const isSupport = slug === 'support';
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const EMAIL = String.raw`(?:\{\{email\}\}|%7B%7Bemail%7D%7D)`;
+const noEmail = isSupport
+  ? `<em>${esc(ui.page.emailSoon)}</em>`
+  : `<a href="${href(locale, 'support')}">${esc(ui.page.supportLink)}</a>`;
+const mail = site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : noEmail;
+const html = (entry.rendered?.html ?? '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  // On the Support page a paragraph built around the address would read wrongly without it, so it is
+  // replaced as a whole by the "coming soon" line and the in-app way to share a Support ID.
+  .replace(new RegExp(`<p>(?:(?!</p>)[\\s\\S])*${EMAIL}(?:(?!</p>)[\\s\\S])*</p>`, 'gi'), (m) =>
+    !site.email && isSupport ? `<p>${esc(ui.page.emailSoon)} ${esc(ui.page.inAppHelp)}</p>` : m,
+  )
+  .replace(/(?:\{\{base\}\}|%7B%7Bbase%7D%7D)\/([a-z-]+)\/?/gi, (_, s: string) => href(locale, s))
+  .replace(new RegExp(`<a href="mailto:${EMAIL}">${EMAIL}</a>`, 'gi'), mail)
+  .replace(new RegExp(EMAIL, 'gi'), site.email ? esc(site.email) : noEmail);
+const toc = (entry.rendered?.metadata?.headings ?? []).filter((h) => h.depth === 2);
+
+const seo = (ui.seo as Record<string, { title: string; description: string }>)[slug];
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(updated);
+const S = Astro.site;
+const jsonLd = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ui.page.home, item: abs(href(locale), S) },
+      { '@type': 'ListItem', position: 2, name: title, item: abs(href(locale, slug), S) },
+    ],
+  },
+];
+const alternates = await legalLocales(slug);
+---
+<Base locale={locale} slug={slug} title={seo?.title ?? `${title} — ${site.name}`} description={seo?.description ?? description} alternates={alternates} jsonLd={jsonLd}>
+  <section class="doc-hero">
+    <div class="wrap">
+      <a class="link-arrow back" href={href(locale)}><Icon name="arrow-left" size={18} />{ui.page.back}</a>
+      <h1 lang={textLang}>{title}</h1>
+      <p class="lead" lang={textLang}>{description}</p>
+      <div class="doc-meta">
+        <span>{ui.page.updated}: <time datetime={updated.toISOString().slice(0, 10)}>{date}</time></span>
+      </div>
+      {draft && <p class="notice" role="note">{ui.page.draft}</p>}
+      {!translated && <p class="notice" role="note">{ui.page.notTranslated}</p>}
+    </div>
+  </section>
+
+  <div class="wrap doc">
+    {toc.length > 0 && (
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">{ui.page.toc}</h2>
+        <ol lang={textLang}>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
+    <div>
+      <article class="prose" lang={textLang} set:html={html} />
+      <aside class="help-card" aria-labelledby="help-title">
+        <div>
+          <h2 id="help-title">{ui.page.contactTitle}</h2>
+          {site.email && <p>{ui.page.contactBody}</p>}
+          {!site.email && !isSupport && <p>{ui.page.contactSupportBody}</p>}
+          {!site.email && isSupport && <p>{ui.page.emailSoon} {ui.page.inAppHelp}</p>}
+        </div>
+        {site.email && <a class="btn btn-accent" href={`mailto:${site.email}`}><Icon name="mail" size={18} />{ui.page.contactCta}</a>}
+        {!site.email && !isSupport && <a class="btn btn-accent" href={href(locale, 'support')}><Icon name="life-buoy" size={18} />{ui.page.contactSupportCta}</a>}
+      </aside>
+    </div>
+  </div>
+</Base>

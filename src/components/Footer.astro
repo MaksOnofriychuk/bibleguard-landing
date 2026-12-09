@@ -23,7 +23,7 @@ const cols = [
     links: [
       { href: href(locale, 'support'), label: f.support },
       { href: href(locale, 'delete-account'), label: f.deleteAccount },
-      { href: `mailto:${site.email}`, label: site.email },
+      ...(site.email ? [{ href: `mailto:${site.email}`, label: site.email }] : []),
     ],
   },
   {

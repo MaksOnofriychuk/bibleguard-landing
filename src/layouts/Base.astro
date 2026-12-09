@@ -53,7 +53,7 @@ const org = {
   name: site.publisher,
   legalName: site.publisherFull,
   url: abs(base, S),
-  email: site.email,
+  ...(site.email ? { email: site.email } : {}),
   taxID: site.nip,
   identifier: [{ '@type': 'PropertyValue', propertyID: 'REGON', value: site.regon }],
   logo: abs(asset('icon-512.png'), S),

@@ -1,6 +1,6 @@
 ---
-title: Terms of Use
-description: The terms for using BibleGuard, including BibleGuard Premium subscriptions, free trials, renewals, cancellation and refunds through Apple and Google.
+title: "Terms of Use"
+description: "The terms for using BibleGuard, including BibleGuard Premium subscriptions, free trials, renewals, cancellation and refunds through Apple and Google."
 updated: 2026-12-09
 draft: true
 ---
@@ -15,7 +15,7 @@ BibleGuard is published by:
 NIP: 6793258161; REGON: 524238339
 ul. Na Zjeździe 11/5, 30-527 Kraków, Poland
 
-Contact: [support@bibleguard.app](mailto:support@bibleguard.app). In these Terms, "we" and "us" mean the publisher above.
+Contact: [{{email}}](mailto:{{email}}). In these Terms, "we" and "us" mean the publisher above. <!-- REVIEW: contact e-mail pending -->
 
 ## 2. What BibleGuard is
 
@@ -135,10 +135,10 @@ We may change these Terms, for example when we add features or the law changes. 
 
 These Terms are governed by the law of Poland. If you are a consumer, this does not deprive you of the protection of the mandatory laws of the country where you live, and you may bring a claim in the courts of that country.
 
-Please contact us first at [support@bibleguard.app](mailto:support@bibleguard.app): most problems can be solved quickly.
+Please contact us first at [{{email}}](mailto:{{email}}): most problems can be solved quickly. <!-- REVIEW: contact e-mail pending -->
 
 ## 19. Contact
 
-[support@bibleguard.app](mailto:support@bibleguard.app) · Oleksandr Yashchuk, ul. Na Zjeździe 11/5, 30-527 Kraków, Poland.
+[{{email}}](mailto:{{email}}) · Oleksandr Yashchuk, ul. Na Zjeździe 11/5, 30-527 Kraków, Poland. <!-- REVIEW: contact e-mail pending -->
 
 See also: [Privacy Policy]({{base}}/privacy) · [Support]({{base}}/support) · [Delete your account]({{base}}/delete-account)

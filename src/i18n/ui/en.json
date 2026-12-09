@@ -63,7 +63,7 @@
     "titleAccent": "before you scroll",
     "body": "BibleGuard pauses your distracting apps until you’ve read a few verses. Pick your times, read Scripture first — then your feed opens again.",
     "secondary": "See how it works",
-    "note": "Free to download · Premium with a free trial"
+    "note": "Free to start · Try Premium free"
   },
   "verse": {
     "label": "The verse behind our name"
@@ -79,11 +79,11 @@
       },
       {
         "title": "Read a few verses",
-        "body": "Open a paused app and BibleGuard asks you to read first — verse by verse, or for a few minutes. You choose how much."
+        "body": "Open a paused app and BibleGuard asks you to read first: {count} verses by default, or a few minutes of reading. You choose how much."
       },
       {
         "title": "Unlocked for a while",
-        "body": "Your apps open for the minutes you set. When the time is up they pause again, until the block ends. Read again anytime."
+        "body": "Your apps open for the minutes you set ({minutes} by default). When the time is up they pause again, until the block ends. Read again anytime."
       }
     ]
   },
@@ -94,12 +94,12 @@
       {
         "icon": "book-open",
         "title": "The whole Bible as a feed",
-        "body": "One verse per screen. Swipe through Scripture, save the verses that speak to you and share them with a friend."
+        "body": "One verse per screen. Swipe through Scripture, save the verses that speak to you and share them with a friend. A few verses a day are free; the whole Bible comes with Premium."
       },
       {
         "icon": "calendar-days",
         "title": "Several blocks a day",
-        "body": "Morning, midday, evening — add as many as you like, on your schedule. Take a break day when you need one."
+        "body": "Morning, midday, evening — add as many as you like, on your schedule. Take a break when you need one."
       },
       {
         "icon": "flame",
@@ -109,7 +109,7 @@
       {
         "icon": "smartphone",
         "title": "Verse of the day widget",
-        "body": "A new verse on your Home Screen and Lock Screen every morning. It’s free."
+        "body": "A new verse on your Home Screen every morning, and on your Lock Screen on iPhone. It’s free, and it works without Screen Time."
       },
       {
         "icon": "bell",
@@ -144,7 +144,7 @@
       },
       {
         "q": "What does Premium include?",
-        "a": "Pausing your apps until you read, the whole Bible as a feed, and several blocks a day on your schedule. You can try it free first and cancel anytime in your App Store or Google Play settings."
+        "a": "Premium pauses your apps until you read ({count} verses by default), opens the whole Bible as a feed and lets you set several blocks a day on your schedule. Without it you can still read a few free verses a day and use the verse widget. The app shows any free trial before you start, and you can cancel anytime in your App Store or Google Play settings."
       },
       {
         "q": "Which Bible translations are there?",
@@ -152,7 +152,7 @@
       },
       {
         "q": "How do I delete my account?",
-        "a": "In the app, or by e-mail. Our account deletion page explains both ways and what happens to your data."
+        "a": "In the app: open the You tab, then Account, then Delete account. Our account deletion page explains the steps and what happens to your data."
       }
     ]
   },
@@ -183,7 +183,12 @@
     "contactBody": "Write to us — we reply within 2 working days.",
     "contactCta": "E-mail support",
     "notTranslated": "This page is shown in English until its translation is ready.",
-    "home": "Home"
+    "home": "Home",
+    "contactSupportBody": "Our Support page has answers to common questions and the ways to reach us.",
+    "contactSupportCta": "Go to Support",
+    "supportLink": "our Support page",
+    "emailSoon": "Contact e-mail coming soon.",
+    "inAppHelp": "In the app, open the You tab and tap the app name and version at the bottom to share your Support ID."
   },
   "notFound": {
     "title": "This page isn’t here.",
@@ -193,7 +198,7 @@
   "phone": {
     "today": "Today",
     "pausedUntil": "Paused · until 10:00 AM",
-    "unlockedUntil": "Unlocked · until 9:46 AM",
+    "unlockedUntil": "Unlocked · until 9:56 AM",
     "verseOfDay": "Verse of the day",
     "streak": "7-day streak",
     "best": "Best: 12",
@@ -219,7 +224,7 @@
       "You"
     ],
     "shieldTitle": "Instagram is paused",
-    "shieldBody": "Read 10 verses to unlock",
+    "shieldBody": "Read {count} verses to unlock",
     "readNow": "Read now",
     "notNow": "Not now",
     "beforeScroll": "Before you scroll",
@@ -229,9 +234,9 @@
     "pushApp": "BibleGuard",
     "pushNow": "now",
     "pushUnlockedTitle": "Your apps are unlocked",
-    "pushUnlockedBody": "Enjoy 15 minutes. Read again anytime.",
+    "pushUnlockedBody": "Enjoy {minutes} minutes. Read again anytime.",
     "pushMorningTitle": "Read before you scroll",
-    "pushMorningBody": "Your apps are paused until you read 10 verses.",
+    "pushMorningBody": "Your apps are paused until you read {count} verses.",
     "lockDate": "Tue, Oct 20",
     "edition": "WEB"
   }

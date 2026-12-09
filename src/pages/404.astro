@@ -1,0 +1,19 @@
+---
+// The not-found page. GitHub Pages serves 404.html for any missing path under the site, in English.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { defaultLocale, href } from '../i18n/config';
+import { useUI } from '../i18n';
+const locale = defaultLocale;
+const ui = useUI(locale);
+---
+<Base locale={locale} title={ui.seo['404'].title} description={ui.seo['404'].description} noindex>
+  <section class="nf">
+    <div class="wrap">
+      <span class="eyebrow">404</span>
+      <h1>{ui.notFound.title}</h1>
+      <p class="lead">{ui.notFound.body}</p>
+      <a class="btn btn-accent" href={href(locale)}>{ui.notFound.cta}<Icon name="arrow-right" size={18} class="arrow" /></a>
+    </div>
+  </section>
+</Base>

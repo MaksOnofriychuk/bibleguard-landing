@@ -741,10 +741,11 @@ main {
     transform: translateY(-14px);
   }
 }
+/* Movement only, no fade: the phones hold their place from the first paint, so the hero never shows an
+   empty stage while the entry runs (or if animations are off). */
 @keyframes phoneIn {
   from {
-    opacity: 0;
-    transform: translateY(120px) scale(0.92);
+    transform: translateY(56px) scale(0.96);
   }
 }
 .hero-parallax {
@@ -1706,7 +1707,7 @@ html.theme-vt::view-transition-group(*) {
     transform: none;
     filter: none;
   }
-  .verse-band p .w {
+  .js .verse-band p .w {
     opacity: 1;
   }
   ::view-transition-group(*),

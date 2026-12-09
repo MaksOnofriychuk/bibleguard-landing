@@ -1,6 +1,6 @@
 ---
-title: Privacy Policy
-description: What the BibleGuard app keeps about you, what stays on your phone, who else receives data, for how long, and how to use your rights.
+title: "Privacy Policy"
+description: "What the BibleGuard app keeps about you, what stays on your phone, who else receives data, for how long, and how to use your rights."
 updated: 2026-12-09
 draft: true
 ---
@@ -24,7 +24,7 @@ ul. Na Zjeździe 11/5, 30-527 Kraków, Poland
 
 BibleGuard is operated from Poland, in the European Union. In this policy, "we" and "us" mean the controller above.
 
-Contact: [support@bibleguard.app](mailto:support@bibleguard.app). For privacy questions and requests, please use the subject "Privacy".
+Contact: [{{email}}](mailto:{{email}}). For privacy questions and requests, please use the subject "Privacy". <!-- REVIEW: contact e-mail pending -->
 
 <!-- REVIEW: no data protection officer is named. The earlier draft (T7) says one is probably not required for this scale; confirm. No Art. 27 representative is needed while the controller is established in the EU. -->
 
@@ -276,7 +276,7 @@ Under the GDPR you have the right to:
 - **withdraw consent** at any time, in the app or by writing to us;
 - **lodge a complaint** with a supervisory authority (section 17).
 
-To use a right, write to [support@bibleguard.app](mailto:support@bibleguard.app) with the subject "Privacy". Because we do not know your name or e-mail address, please include your **Support ID** (see [Support]({{base}}/support)) so we can find your account, and we may ask for further proof that the account is yours, such as the order number of a purchase. We answer within one month; if a request is complex, we may extend this by two more months and will tell you why.
+To use a right, write to [{{email}}](mailto:{{email}}) with the subject "Privacy". Because we do not know your name or e-mail address, please include your **Support ID** (see [Support]({{base}}/support)) so we can find your account, and we may ask for further proof that the account is yours, such as the order number of a purchase. We answer within one month; if a request is complex, we may extend this by two more months and will tell you why. <!-- REVIEW: contact e-mail pending -->
 
 <!-- REVIEW: the internal support procedure (support-data-requests.md) currently sends no copy of account data until the app offers one, and binds a person to an account only by a store order ID plus a reply from the Apple or Google account's e-mail. The one-month answer is the GDPR Art. 12(3) duty; align the procedure or this text before publishing. -->
 
@@ -286,7 +286,7 @@ We may update this policy when the app or the law changes. The date at the top s
 
 ## 17. Contact and complaints
 
-Write to [support@bibleguard.app](mailto:support@bibleguard.app) (subject "Privacy"), or by post to Oleksandr Yashchuk, ul. Na Zjeździe 11/5, 30-527 Kraków, Poland.
+Write to [{{email}}](mailto:{{email}}) (subject "Privacy"), or by post to Oleksandr Yashchuk, ul. Na Zjeździe 11/5, 30-527 Kraków, Poland. <!-- REVIEW: contact e-mail pending -->
 
 You can also complain to the Polish supervisory authority, the President of the Personal Data Protection Office (Prezes Urzędu Ochrony Danych Osobowych, UODO), ul. Stawki 2, 00-193 Warszawa, [uodo.gov.pl](https://uodo.gov.pl), or to the authority in the EU country where you live or work.
 

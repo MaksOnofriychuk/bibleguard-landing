@@ -1,6 +1,6 @@
 ---
-title: Delete your BibleGuard account
-description: How to delete your BibleGuard account and data, in the app or by e-mail, what is deleted, what is kept and for how long.
+title: "Delete your BibleGuard account"
+description: "How to delete your BibleGuard account and data, in the app or by e-mail, what is deleted, what is kept and for how long."
 updated: 2026-12-09
 draft: true
 ---
@@ -33,7 +33,7 @@ This works whether you are signed in or using BibleGuard as a guest.
 If you no longer have the app, you can ask us by e-mail.
 
 1. In the app, if you still can, find your **Support ID**: open the **You** tab, scroll to the bottom and tap the line with the app's name and version. Your phone's share sheet opens with the ID.
-2. E-mail **[support@bibleguard.app](mailto:support@bibleguard.app)** with the subject **"Delete account"**. Include your Support ID and tell us whether you used iPhone or Android.
+2. E-mail **[{{email}}](mailto:{{email}})** with the subject **"Delete account"**. Include your Support ID and tell us whether you used iPhone or Android. <!-- REVIEW: contact e-mail pending -->
 3. We do not know your name or e-mail address, so we may ask you for proof that the account is yours, for example the order number from your App Store or Google Play receipt, or a reply from the e-mail address of the Apple or Google account you signed in with.
 4. We confirm by e-mail once the account is deleted.
 
@@ -94,6 +94,6 @@ You do not have to delete your account to remove some data:
 
 ## 8. Questions
 
-Write to [support@bibleguard.app](mailto:support@bibleguard.app). If you are not satisfied with our answer, you can complain to the Polish data protection authority (UODO, [uodo.gov.pl](https://uodo.gov.pl)) or to the authority in your EU country.
+Write to [{{email}}](mailto:{{email}}). If you are not satisfied with our answer, you can complain to the Polish data protection authority (UODO, [uodo.gov.pl](https://uodo.gov.pl)) or to the authority in your EU country. <!-- REVIEW: contact e-mail pending -->
 
 See also: [Privacy Policy]({{base}}/privacy) · [Support]({{base}}/support) · [Terms of Use]({{base}}/terms)

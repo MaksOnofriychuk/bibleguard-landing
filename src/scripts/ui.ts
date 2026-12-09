@@ -69,43 +69,53 @@ function setMenu(open: boolean) {
   nav.classList.toggle('open', open);
 }
 
-document.addEventListener('click', (e) => {
-  const t = e.target as Element | null;
-  if (!t) return;
+// Registered once per page lifetime: a second copy (a dev hot reload re-running this module) would
+// handle each click twice and flip the theme straight back.
+const w = window as Window & { __bgUI?: boolean };
+if (!w.__bgUI) {
+  w.__bgUI = true;
+  register();
+}
 
-  const toggle = t.closest('[data-theme-toggle]');
-  if (toggle) {
-    switchTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', toggle);
-    return;
-  }
-  const set = t.closest<HTMLElement>('[data-theme-set]');
-  if (set) {
-    switchTheme(set.dataset.themeSet as Pref, set);
-    return;
-  }
-  const menuBtn = t.closest('[data-menu-btn]');
-  if (menuBtn) {
-    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
-    return;
-  }
-  if (t.closest('[data-mobile-nav] a')) setMenu(false);
+function register() {
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element | null;
+    if (!t) return;
 
-  // A click outside the open language menu closes it.
-  document.querySelectorAll<HTMLDetailsElement>('details[data-lang][open]').forEach((d) => {
-    if (!d.contains(t)) d.open = false;
+    const toggle = t.closest('[data-theme-toggle]');
+    if (toggle) {
+      switchTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', toggle);
+      return;
+    }
+    const set = t.closest<HTMLElement>('[data-theme-set]');
+    if (set) {
+      switchTheme(set.dataset.themeSet as Pref, set);
+      return;
+    }
+    const menuBtn = t.closest('[data-menu-btn]');
+    if (menuBtn) {
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+    if (t.closest('[data-mobile-nav] a')) setMenu(false);
+
+    // A click outside the open language menu closes it.
+    document.querySelectorAll<HTMLDetailsElement>('details[data-lang][open]').forEach((d) => {
+      if (!d.contains(t)) d.open = false;
+    });
   });
-});
 
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  document.querySelectorAll<HTMLDetailsElement>('details[data-lang][open]').forEach((d) => {
-    d.open = false;
-    d.querySelector('summary')?.focus();
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll<HTMLDetailsElement>('details[data-lang][open]').forEach((d) => {
+      d.open = false;
+      d.querySelector('summary')?.focus();
+    });
+    setMenu(false);
   });
-  setMenu(false);
-});
 
-document.addEventListener('astro:page-load', () => {
-  syncSeg();
-  setMenu(false);
-});
+  document.addEventListener('astro:page-load', () => {
+    syncSeg();
+    setMenu(false);
+  });
+}
