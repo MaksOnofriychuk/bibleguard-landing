@@ -1,0 +1,13 @@
+---
+// The BibleGuard mark: an open book with the green ribbon (brands/bibleguard/assets/src/logo-mark.svg).
+interface Props { size?: number; class?: string; wordmark?: boolean }
+const { size = 28, class: cls, wordmark = true } = Astro.props;
+---
+<span class:list={['logo', cls]}>
+  <svg width={size} height={size} viewBox="4 8 32 28" aria-hidden="true">
+    <path d="M18.8 12C15.2 10.2 10 9.8 5.2 10.8V28.4C10 27.4 15.2 27.8 18.8 29.6V12Z" fill="currentColor" />
+    <path d="M21.2 12C24.8 10.2 30 9.8 34.8 10.8V28.4C30 27.4 24.8 27.8 21.2 29.6V12Z" fill="currentColor" />
+    <path class="logo-ribbon" d="M18.8 11.2H21.2V33.2L20 31.6L18.8 33.2V11.2Z" fill="#2E5D4B" stroke="var(--bg)" stroke-width="1" />
+  </svg>
+  {wordmark && <span class="logo-word">BibleGuard</span>}
+</span>
