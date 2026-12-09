@@ -1,4 +1,5 @@
-// The web app manifest. The icon files are generated in a later stage; the paths are fixed here.
+// The web app manifest. The icons in public/ are rendered by scripts/icons.mjs; icon-512.png keeps the mark
+// inside the maskable safe zone, so it serves both purposes.
 import type { APIRoute } from 'astro';
 import { site } from '../data/site';
 import en from '../i18n/ui/en.json';
