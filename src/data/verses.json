@@ -1,0 +1,90 @@
+{
+  "en": {
+    "edition": "World English Bible",
+    "lamp": {
+      "text": "Your word is a lamp to my feet, and a light for my path.",
+      "ref": "Psalm 119:105"
+    },
+    "heart": {
+      "text": "Keep your heart with all diligence, for out of it is the wellspring of life.",
+      "ref": "Proverbs 4:23"
+    }
+  },
+  "uk": {
+    "edition": "Переклад Куліша і Пулюя, 1905",
+    "lamp": {
+      "text": "Слово твоє сьвітильник перед ногами моїми, і сьвітло на стежцї моїй.",
+      "ref": "Псалом 119:105"
+    },
+    "heart": {
+      "text": "Бережи твоє серце, мій сину, над усе, що бережеться, бо з нього виходить усе, чим живемо.",
+      "ref": "Приповісті 4:23"
+    }
+  },
+  "ru": {
+    "edition": "Синодальный перевод, 1876",
+    "lamp": {
+      "text": "Слово Твое - светильник ноге моей и свет стезе моей.",
+      "ref": "Псалом 118:105"
+    },
+    "heart": {
+      "text": "Больше всего хранимого храни сердце твое, потому что из него источники жизни.",
+      "ref": "Притчи 4:23"
+    }
+  },
+  "pl": {
+    "edition": "Biblia Gdańska, 1881",
+    "lamp": {
+      "text": "Słowo twe jest pochodnią nogom moim, a światłością ścieszce mojej.",
+      "ref": "Psalm 119:105"
+    },
+    "heart": {
+      "text": "Nad wszystko, czego ludzie strzegą, strzeż serca twego; bo z niego żywot pochodzi.",
+      "ref": "Przysłów 4:23"
+    }
+  },
+  "de": {
+    "edition": "Lutherbibel, 1912",
+    "lamp": {
+      "text": "Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.",
+      "ref": "Psalm 119:105"
+    },
+    "heart": {
+      "text": "Behüte dein Herz mit allem Fleiß; denn daraus geht das Leben.",
+      "ref": "Sprüche 4:23"
+    }
+  },
+  "es": {
+    "edition": "Reina-Valera, 1909",
+    "lamp": {
+      "text": "Lámpara es á mis pies tu palabra, y lumbrera á mi camino.",
+      "ref": "Salmos 119:105"
+    },
+    "heart": {
+      "text": "Sobre toda cosa guardada guarda tu corazón; porque de él mana la vida.",
+      "ref": "Proverbios 4:23"
+    }
+  },
+  "it": {
+    "edition": "Riveduta, 1927",
+    "lamp": {
+      "text": "La tua parola è una lampada al mio piè ed una luce sul mio sentiero.",
+      "ref": "Salmo 119:105"
+    },
+    "heart": {
+      "text": "Custodisci il tuo cuore più d’ogni altra cosa, poiché da esso procedono le sorgenti della vita.",
+      "ref": "Proverbi 4:23"
+    }
+  },
+  "pt-BR": {
+    "edition": "Bíblia Livre, 2018",
+    "lamp": {
+      "text": "Tua palavra é lâmpada para os meus pés e luz para o meu caminho.",
+      "ref": "Salmos 119:105"
+    },
+    "heart": {
+      "text": "Acima de tudo o que se deve guardar, guarda o teu coração; porque dele procedem as fontes da vida.",
+      "ref": "Provérbios 4:23"
+    }
+  }
+}

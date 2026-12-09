@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "title": "BibleGuard — Read the Bible before you scroll",
+    "description": "BibleGuard pauses your distracting apps until you’ve read a few verses. Pick your times, read Scripture first, then open your feed. For iPhone and Android."
+  },
+  "nav": {
+    "how": "How it works",
+    "features": "Features",
+    "translations": "Translations",
+    "faq": "FAQ",
+    "support": "Support",
+    "download": "Get the app",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "home": "BibleGuard home"
+  },
+  "theme": {
+    "label": "Theme",
+    "toggle": "Switch theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "store": {
+    "appStoreSmall": "Download on the",
+    "appStore": "App Store",
+    "playSmall": "Get it on",
+    "play": "Google Play"
+  },
+  "hero": {
+    "eyebrow": "For iPhone and Android",
+    "title": "Read the Bible before you scroll.",
+    "titleAccent": "before you scroll",
+    "body": "BibleGuard pauses your distracting apps until you’ve read a few verses. Pick your times, read Scripture first — then your feed opens again.",
+    "secondary": "See how it works",
+    "note": "Free to download · Premium with a free trial"
+  },
+  "verse": {
+    "label": "The verse behind our name"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Verses first. Then your feed.",
+    "body": "Pick your times – morning, midday or evening. Your apps stay paused until you read.",
+    "steps": [
+      {
+        "title": "Apps pause at your times",
+        "body": "Choose the apps that pull you in and the blocks that matter to you. During a block, they stay paused."
+      },
+      {
+        "title": "Read a few verses",
+        "body": "Open a paused app and BibleGuard asks you to read first — verse by verse, or for a few minutes. You choose how much."
+      },
+      {
+        "title": "Unlocked for a while",
+        "body": "Your apps open for the minutes you set. When the time is up they pause again, until the block ends. Read again anytime."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Features",
+    "title": "Everything that helps you put Scripture first.",
+    "items": [
+      {
+        "icon": "book-open",
+        "title": "The whole Bible as a feed",
+        "body": "One verse per screen. Swipe through Scripture, save the verses that speak to you and share them with a friend."
+      },
+      {
+        "icon": "calendar-days",
+        "title": "Several blocks a day",
+        "body": "Morning, midday, evening — add as many as you like, on your schedule. Take a break day when you need one."
+      },
+      {
+        "icon": "flame",
+        "title": "A streak that keeps you going",
+        "body": "Read 1 verse a day to keep your streak. Missing a day resets it. A break doesn’t."
+      },
+      {
+        "icon": "smartphone",
+        "title": "Verse of the day widget",
+        "body": "A new verse on your Home Screen and Lock Screen every morning. It’s free."
+      },
+      {
+        "icon": "bell",
+        "title": "Gentle reminders",
+        "body": "We’ll tell you when your apps unlock and gently remind you to read."
+      },
+      {
+        "icon": "shield-check",
+        "title": "Private by design",
+        "body": "On iPhone, Apple keeps your Screen Time data private — BibleGuard never sees which apps you use. On Android, usage data stays on your phone."
+      }
+    ]
+  },
+  "translations": {
+    "eyebrow": "Translations",
+    "title": "One verse. Eight languages.",
+    "body": "Read in the Bible you grew up with. BibleGuard speaks eight languages, each with a classic translation. Downloaded translations work offline.",
+    "caption": "Psalm 119:105 in each translation"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, answered.",
+    "more": "More answers in Support",
+    "items": [
+      {
+        "q": "Does BibleGuard work on iPhone and Android?",
+        "a": "Yes. On iPhone it uses Apple’s Screen Time to pause the apps you choose. On Android it uses usage access and shows your verses right over the app you opened."
+      },
+      {
+        "q": "Can BibleGuard see which apps I use?",
+        "a": "On iPhone, no — Apple keeps your choices private and BibleGuard never sees which apps you use. On Android, the app checks on your phone which app is open; that data stays on your phone and is never sent to us."
+      },
+      {
+        "q": "What does Premium include?",
+        "a": "Pausing your apps until you read, the whole Bible as a feed, and several blocks a day on your schedule. You can try it free first and cancel anytime in your App Store or Google Play settings."
+      },
+      {
+        "q": "Which Bible translations are there?",
+        "a": "Eight classic translations, one for each language: the World English Bible, Reina-Valera 1909, Biblia Gdańska, Riveduta 1927, Lutherbibel 1912, Kulish–Puluj, the Synodal translation and Bíblia Livre."
+      },
+      {
+        "q": "How do I delete my account?",
+        "a": "In the app, or by e-mail. Our account deletion page explains both ways and what happens to your data."
+      }
+    ]
+  },
+  "cta": {
+    "title": "God first. Then scroll.",
+    "body": "Download BibleGuard and start your first block today."
+  },
+  "footer": {
+    "tagline": "Guard your heart from the feed",
+    "product": "Product",
+    "help": "Help",
+    "legal": "Legal",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "support": "Support",
+    "deleteAccount": "Delete account",
+    "publisher": "BibleGuard is published by Oleksandr Yashchuk, sole proprietor, Kraków, Poland.",
+    "rights": "All rights reserved.",
+    "noCookies": "This site uses no cookies and no tracking."
+  },
+  "page": {
+    "updated": "Last updated",
+    "draft": "Draft — this text is being reviewed and may change before it is final.",
+    "toc": "On this page",
+    "back": "Back to home",
+    "contactTitle": "Still need help?",
+    "contactBody": "Write to us — we reply within 2 working days.",
+    "contactCta": "E-mail support",
+    "notTranslated": "This page is shown in English until its translation is ready."
+  },
+  "notFound": {
+    "title": "This page isn’t here.",
+    "body": "The link may be old, or the page has moved.",
+    "cta": "Go to the home page"
+  },
+  "phone": {
+    "today": "Today",
+    "pausedUntil": "Paused · until 10:00 AM",
+    "unlockedUntil": "Unlocked · until 9:46 AM",
+    "verseOfDay": "Verse of the day",
+    "streak": "7-day streak",
+    "best": "Best: 12",
+    "days": ["W", "T", "F", "S", "S", "M", "T"],
+    "pausedUntilRead": "Paused until you read",
+    "nextBlock": "Next block · 12:00 PM",
+    "appsOpen": "Your apps are open",
+    "thenPaused": "Then paused until 10:00 AM",
+    "readToUnlock": "Read to unlock",
+    "blockNow": "Block now",
+    "tabs": ["Today", "Read", "Focus", "You"],
+    "shieldTitle": "Instagram is paused",
+    "shieldBody": "Read 10 verses to unlock",
+    "readNow": "Read now",
+    "notNow": "Not now",
+    "beforeScroll": "Before you scroll",
+    "progress": "{done} of {total} verses read",
+    "nextVerse": "Next verse",
+    "appsPaused": "Apps paused",
+    "pushApp": "BibleGuard",
+    "pushNow": "now",
+    "pushUnlockedTitle": "Your apps are unlocked",
+    "pushUnlockedBody": "Enjoy 15 minutes. Read again anytime.",
+    "pushMorningTitle": "Read before you scroll",
+    "pushMorningBody": "Your apps are paused until you read 10 verses.",
+    "lockDate": "Tue, Oct 20",
+    "edition": "WEB"
+  }
+}
