@@ -13,6 +13,16 @@ import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-la
 import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import literataCyrillic from '@fontsource-variable/literata/files/literata-cyrillic-opsz-normal.woff2?url';
 import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
+// The hero's accent line is italic, and Cyrillic copy carries Latin words ("BibleGuard", "iPhone"):
+// without these the headline and lead re-wrap when the fonts land, which Lighthouse measured as a
+// 0.21 layout shift on /uk/ at desktop width.
+import newsreaderLatinItalic from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2?url';
+import literataCyrillicItalic from '@fontsource-variable/literata/files/literata-cyrillic-opsz-italic.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+// Polish needs the latin-ext subsets on the first screen ("Biblię", "przewijać").
+import newsreaderLatinExt from '@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-normal.woff2?url';
+import newsreaderLatinExtItalic from '@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-italic.woff2?url';
+import figtreeLatinExt from '@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { locales, defaultLocale, ogLocale, href, cyrillic, type Locale } from '../i18n/config';
@@ -67,7 +77,15 @@ const org = {
   brand: { '@type': 'Brand', name: site.name },
 };
 const ld = { '@context': 'https://schema.org', '@graph': [org, ...jsonLd] };
-const fonts = cyrillic(locale) ? [literataCyrillic, interCyrillic] : [newsreaderLatin, figtreeLatin];
+const isHome = slug === '';
+const fonts = cyrillic(locale)
+  ? [literataCyrillic, interCyrillic, interLatin, ...(isHome ? [literataCyrillicItalic] : [])]
+  : [
+      newsreaderLatin,
+      figtreeLatin,
+      ...(isHome ? [newsreaderLatinItalic] : []),
+      ...(locale === 'pl' ? [newsreaderLatinExt, figtreeLatinExt, ...(isHome ? [newsreaderLatinExtItalic] : [])] : []),
+    ];
 ---
 <!doctype html>
 <html lang={locale}>
