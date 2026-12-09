@@ -587,7 +587,7 @@ p {
     transform: none;
     visibility: visible;
   }
-  .mobile-nav a {
+  .mobile-nav > a {
     padding: 14px 4px;
     font-family: var(--serif);
     font-size: 28px;
@@ -664,8 +664,8 @@ main {
 }
 .hero h1 .line > span {
   display: inline-block;
-  animation: rise 1.2s var(--ease-out) both;
-  animation-delay: calc(0.12s + var(--i, 0) * 0.1s);
+  animation: rise 1s var(--ease-out) both;
+  animation-delay: calc(0.05s + var(--i, 0) * 0.08s);
 }
 .hero-actions {
   display: flex;
@@ -678,8 +678,8 @@ main {
   color: var(--tertiary);
 }
 .hero .fade-in {
-  animation: fadeUp 1s var(--ease-out) both;
-  animation-delay: calc(0.45s + var(--i, 0) * 0.1s);
+  animation: fadeUp 0.8s var(--ease-out) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.08s);
 }
 @keyframes rise {
   from {
@@ -784,6 +784,13 @@ main {
   }
   .hero-phone.right {
     margin-left: calc(var(--pw) * 0.55);
+  }
+}
+
+/* Beside the phones the column is narrower, so the headline is set a step smaller there. */
+@media (min-width: 961px) {
+  .hero h1 {
+    font-size: clamp(44px, 6.4vw, 92px);
   }
 }
 
@@ -1597,7 +1604,8 @@ main {
 }
 @media (max-width: 960px) {
   .doc {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): a wide table in the prose scrolls inside its box instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
   }
   .toc {
     position: static;
