@@ -1,0 +1,28 @@
+{
+  "name": "BibleGuard",
+  "short_name": "BibleGuard",
+  "description": "BibleGuard pauses your distracting apps until you’ve read a few verses. Pick your times, read Scripture first, then open your feed. For iPhone and Android.",
+  "start_url": "/bibleguard-landing/",
+  "scope": "/bibleguard-landing/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/bibleguard-landing/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/bibleguard-landing/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/bibleguard-landing/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
